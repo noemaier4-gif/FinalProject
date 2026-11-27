@@ -1,0 +1,30 @@
+digraph ScreenFlow {
+  rankdir=TB;
+  node [fontname="DejaVu Sans", fontsize=12, shape=box, style="rounded,filled", fillcolor="#EAF1FF", color="#2B5CD4"];
+  edge [fontname="DejaVu Sans", fontsize=10];
+
+  Start [label="פתיחת האפליקציה", shape=oval, fillcolor="#FFFFFF"];
+  Login [label="מסך התחברות\nLoginPage"];
+  Register [label="מסך הרשמה\nRegisterPage"];
+
+  subgraph cluster_tabs {
+    label="TabBar (לשוניות)"; fontname="DejaVu Sans"; style="rounded,dashed"; color="gray";
+    Classify [label="מסך זיהוי\nClassifyPage"];
+    History [label="מסך היסטוריה\nHistoryPage"];
+    Profile [label="מסך פרופיל\nProfilePage"];
+  }
+
+  Details [label="מסך פרטי זיהוי\nScanDetailsPage"];
+
+  Start -> Login;
+  Login -> Classify [label="טוקן שמור ותקף\n(כניסה אוטומטית)", style=dashed];
+  Login -> Register [label="אין לי חשבון"];
+  Register -> Login [label="חזרה"];
+  Login -> Classify [label="התחברות הצליחה"];
+  Register -> Classify [label="הרשמה הצליחה"];
+  Classify -> History [dir=both, label="לשונית"];
+  History -> Profile [dir=both, label="לשונית"];
+  History -> Details [label="בחירת פריט"];
+  Details -> History [label="חזרה / אחרי מחיקה"];
+  Profile -> Login [label="התנתקות"];
+}

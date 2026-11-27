@@ -1,0 +1,21 @@
+digraph Pipeline {
+  rankdir=TB;
+  node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF"];
+  edge [fontname="DejaVu Sans", fontsize=9];
+
+  A [label="Image received (JPG / PNG / WEBP)\nvalidated: type, size up to 10MB", fillcolor="#EAF1FF"];
+  B [label="AutoOrient()\nfix rotation by EXIF"];
+  C [label="Resize: short side = 256\n(keep aspect ratio)"];
+  D [label="Center crop 224 x 224"];
+  E [label="Normalize every pixel\n(value/255 - mean) / std\nfor R, G, B"];
+  F [label="Tensor [1, 3, 224, 224] (NCHW)", shape=parallelogram, fillcolor="#FFF7E0"];
+  G [label="MobileNetV2 (ONNX Runtime)\nInferenceSession.Run", fillcolor="#F3E8FF"];
+  H [label="1000 logits", shape=parallelogram, fillcolor="#FFF7E0"];
+  I [label="Softmax (stable: subtract max)\n-> probabilities, sum = 1"];
+  J [label="Top-K (K=3) single pass\nO(n * k)"];
+  K [label="Map index -> label\nimagenet_labels.json"];
+  L [label="Save Scan + 3 ScanPredictions\n+ image file", fillcolor="#EFFAF2"];
+  M [label="Return ScanDetailsDto\nto the client", fillcolor="#EAF1FF"];
+
+  A -> B -> C -> D -> E -> F -> G -> H -> I -> J -> K -> L -> M;
+}

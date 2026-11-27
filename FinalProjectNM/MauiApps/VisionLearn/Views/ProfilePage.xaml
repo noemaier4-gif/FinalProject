@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Views.ProfilePage"
+             xmlns:vm="clr-namespace:ViewModels"
+             xmlns:models="clr-namespace:Models"
+             x:DataType="vm:ProfileViewModel"
+             FlowDirection="RightToLeft"
+             Title="{Binding Title}">
+
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="14">
+
+                <ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}" />
+
+                <Label Text="{Binding Username, StringFormat='שלום, {0}'}"
+                       FontSize="24"
+                       FontAttributes="Bold" />
+
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                    <Border Grid.Column="0" Grid.Row="0" Padding="12" StrokeShape="RoundRectangle 12" Stroke="LightGray">
+                        <VerticalStackLayout>
+                            <Label Text="זיהויים" TextColor="Gray" />
+                            <Label Text="{Binding Stats.TotalScans}" FontSize="26" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Grid.Row="0" Padding="12" StrokeShape="RoundRectangle 12" Stroke="LightGray">
+                        <VerticalStackLayout>
+                            <Label Text="דיוק לפי המשוב שלי" TextColor="Gray" />
+                            <Label Text="{Binding Stats.AccuracyText}" FontSize="22" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="2" Padding="12" StrokeShape="RoundRectangle 12" Stroke="LightGray">
+                        <VerticalStackLayout>
+                            <Label Text="ביטחון ממוצע של המודל" TextColor="Gray" />
+                            <Label Text="{Binding Stats.AverageConfidenceText}" FontSize="22" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <Label Text="מה צילמתי הכי הרבה" FontAttributes="Bold" FontSize="17" />
+
+                <VerticalStackLayout Spacing="6" BindableLayout.ItemsSource="{Binding TopLabels}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:LabelCount">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="{Binding DisplayLabel}" />
+                                <Label Grid.Column="1" Text="{Binding Count}" FontAttributes="Bold" />
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Button Text="התנתקות"
+                        Command="{Binding LogoutCommand}"
+                        BackgroundColor="Gray"
+                        Margin="0,20,0,0" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+</ContentPage>

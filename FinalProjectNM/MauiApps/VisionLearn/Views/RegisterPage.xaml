@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Views.RegisterPage"
+             xmlns:vm="clr-namespace:ViewModels"
+             x:DataType="vm:RegisterViewModel"
+             FlowDirection="RightToLeft"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="14" VerticalOptions="Center">
+
+            <Label Text="יצירת חשבון חדש"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Entry Placeholder="שם משתמש (באנגלית)"
+                   Text="{Binding Username}"
+                   Keyboard="Plain"
+                   IsSpellCheckEnabled="False"
+                   HeightRequest="48" />
+
+            <Entry Placeholder="סיסמה"
+                   Text="{Binding Password}"
+                   IsPassword="True"
+                   HeightRequest="48" />
+
+            <Entry Placeholder="אימות סיסמה"
+                   Text="{Binding ConfirmPassword}"
+                   IsPassword="True"
+                   ReturnCommand="{Binding RegisterCommand}"
+                   HeightRequest="48" />
+
+            <Label Text="לפחות 8 תווים, עם אות אחת וספרה אחת"
+                   FontSize="13"
+                   TextColor="Gray" />
+
+            <Label Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}"
+                   TextColor="#D9534F"
+                   HorizontalTextAlignment="Center" />
+
+            <Button Text="הרשמה"
+                    Command="{Binding RegisterCommand}"
+                    IsEnabled="{Binding IsNotLoading}"
+                    HeightRequest="50" />
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}" />
+
+            <Button Text="חזרה להתחברות"
+                    Command="{Binding BackCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="{StaticResource Primary}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

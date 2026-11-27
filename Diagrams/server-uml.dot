@@ -1,0 +1,26 @@
+digraph ServerUML {
+  rankdir=TB;
+  node [shape=record, fontname="DejaVu Sans Mono", fontsize=10, style=filled, fillcolor="#FFFFFF"];
+  edge [fontname="DejaVu Sans", fontsize=9];
+
+  AppDbContext [label="{AppDbContext : DbContext|+ Users : DbSet\<User\>\l+ Scans : DbSet\<Scan\>\l+ ScanPredictions : DbSet\<ScanPrediction\>\l|# OnModelCreating(ModelBuilder)\l}", fillcolor="#EFFAF2"];
+  User [label="{User|+ Id : int\l+ Username : string\l+ PasswordHash : string\l+ PasswordSalt : string\l+ CreatedAt : DateTime\l+ Scans : List\<Scan\>\l}"];
+  Scan [label="{Scan|+ Id : int\l+ UserId : int\l+ User : User?\l+ ImageFileName : string\l+ TopLabel : string\l+ TopConfidence : double\l+ InferenceMs : long\l+ IsCorrect : bool?\l+ CorrectedLabel : string?\l+ CreatedAt : DateTime\l+ Predictions : List\<ScanPrediction\>\l}"];
+  ScanPrediction [label="{ScanPrediction|+ Id : int\l+ ScanId : int\l+ Scan : Scan?\l+ Rank : int\l+ ClassIndex : int\l+ Label : string\l+ Confidence : double\l}"];
+
+  AppDbContext -> User [arrowhead=odiamond, dir=back, arrowtail=odiamond];
+  AppDbContext -> Scan [arrowhead=none, style=dashed];
+  AppDbContext -> ScanPrediction [arrowhead=none, style=dashed];
+  User -> Scan [label="1      *", arrowhead=vee];
+  Scan -> ScanPrediction [label="1      *", arrowhead=vee];
+
+  subgraph cluster_dto {
+    label="DTOs (what goes over the network)"; fontname="DejaVu Sans"; style="rounded,dashed";
+    AuthResponseDto [label="{AuthResponseDto|UserId, Username,\lToken, ExpiresAt\l}", fillcolor="#FFF7E0"];
+    ScanSummaryDto [label="{ScanSummaryDto|Id, TopLabel, TopConfidence,\lIsCorrect, CreatedAt\l}", fillcolor="#FFF7E0"];
+    ScanDetailsDto [label="{ScanDetailsDto|Id, TopLabel, TopConfidence,\lInferenceMs, IsCorrect,\lCorrectedLabel, CreatedAt,\lPredictions : List\<PredictionDto\>\l}", fillcolor="#FFF7E0"];
+    UserStatsDto [label="{UserStatsDto|TotalScans, ScansWithFeedback,\lCorrectScans, Accuracy,\lAverageConfidence,\lTopLabels : List\<LabelCountDto\>\l}", fillcolor="#FFF7E0"];
+  }
+  Scan -> ScanDetailsDto [style=dotted, label="ToDetails()"];
+  Scan -> ScanSummaryDto [style=dotted];
+}

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Views.HistoryPage"
+             xmlns:vm="clr-namespace:ViewModels"
+             xmlns:models="clr-namespace:Models"
+             x:DataType="vm:HistoryViewModel"
+             FlowDirection="RightToLeft"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,*" Padding="16,10" RowSpacing="10">
+
+        <SearchBar Grid.Row="0"
+                   Placeholder="חיפוש לפי מה שזוהה..."
+                   Text="{Binding SearchText}" />
+
+        <RefreshView Grid.Row="1"
+                     Command="{Binding RefreshCommand}"
+                     IsRefreshing="{Binding IsRefreshing}">
+            <CollectionView ItemsSource="{Binding Scans}"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding SelectedScan}">
+                <CollectionView.EmptyView>
+                    <Label Text="עוד אין זיהויים. לכו ללשונית 'זיהוי' ותצלמו משהו"
+                           HorizontalTextAlignment="Center"
+                           VerticalOptions="Center"
+                           Margin="20"
+                           TextColor="Gray" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:ScanSummary">
+                        <Border Margin="0,5" Padding="10" StrokeShape="RoundRectangle 12" Stroke="LightGray">
+                            <Grid ColumnDefinitions="70,*" ColumnSpacing="12">
+                                <Image Grid.Column="0"
+                                       Source="{Binding LocalImagePath}"
+                                       Aspect="AspectFill"
+                                       HeightRequest="70"
+                                       WidthRequest="70" />
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding DisplayLabel}" FontSize="17" FontAttributes="Bold" />
+                                    <Label Text="{Binding ConfidenceText, StringFormat='ביטחון: {0}'}"
+                                           TextColor="{Binding TopConfidence, Converter={StaticResource ConfidenceToColor}}" />
+                                    <Label Text="{Binding DateText}" FontSize="12" TextColor="Gray" />
+                                    <Label Text="{Binding IsCorrect, Converter={StaticResource FeedbackToText}}" FontSize="12" TextColor="Gray" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+    </Grid>
+</ContentPage>

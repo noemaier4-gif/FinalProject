@@ -1,0 +1,40 @@
+digraph ERD {
+  rankdir=LR;
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10, arrowhead=crow, arrowtail=tee, dir=both];
+
+  Users [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF">
+    <TR><TD BGCOLOR="#2B5CD4" COLSPAN="3"><FONT COLOR="white"><B>Users</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">Id</TD><TD ALIGN="LEFT">INTEGER</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">Username (unique)</TD><TD ALIGN="LEFT">TEXT(20)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">PasswordHash</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">PasswordSalt</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">CreatedAt</TD><TD ALIGN="LEFT">TEXT (DateTime)</TD></TR>
+  </TABLE>>];
+
+  Scans [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF">
+    <TR><TD BGCOLOR="#2B5CD4" COLSPAN="3"><FONT COLOR="white"><B>Scans</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">Id</TD><TD ALIGN="LEFT">INTEGER</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B></TD><TD ALIGN="LEFT">UserId</TD><TD ALIGN="LEFT">INTEGER</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">ImageFileName</TD><TD ALIGN="LEFT">TEXT(100)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">TopLabel</TD><TD ALIGN="LEFT">TEXT(100)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">TopConfidence</TD><TD ALIGN="LEFT">REAL</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">InferenceMs</TD><TD ALIGN="LEFT">INTEGER</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">IsCorrect (nullable)</TD><TD ALIGN="LEFT">INTEGER</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">CorrectedLabel (nullable)</TD><TD ALIGN="LEFT">TEXT(100)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">CreatedAt</TD><TD ALIGN="LEFT">TEXT (DateTime)</TD></TR>
+  </TABLE>>];
+
+  ScanPredictions [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF">
+    <TR><TD BGCOLOR="#2B5CD4" COLSPAN="3"><FONT COLOR="white"><B>ScanPredictions</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">Id</TD><TD ALIGN="LEFT">INTEGER</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B></TD><TD ALIGN="LEFT">ScanId</TD><TD ALIGN="LEFT">INTEGER</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">Rank</TD><TD ALIGN="LEFT">INTEGER</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">ClassIndex</TD><TD ALIGN="LEFT">INTEGER</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">Label</TD><TD ALIGN="LEFT">TEXT(100)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">Confidence</TD><TD ALIGN="LEFT">REAL</TD></TR>
+  </TABLE>>];
+
+  Users -> Scans [label="1 : N\n(cascade delete)"];
+  Scans -> ScanPredictions [label="1 : N (top-3)\n(cascade delete)"];
+}

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Views.LoginPage"
+             xmlns:vm="clr-namespace:ViewModels"
+             x:DataType="vm:LoginViewModel"
+             FlowDirection="RightToLeft"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="16" VerticalOptions="Center">
+
+            <Label Text="VisionLearn"
+                   FontSize="34"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="מצלמים, והבינה המלאכותית אומרת מה יש בתמונה"
+                   FontSize="15"
+                   HorizontalTextAlignment="Center"
+                   TextColor="Gray" />
+
+            <Entry Placeholder="שם משתמש"
+                   Text="{Binding Username}"
+                   Keyboard="Plain"
+                   IsSpellCheckEnabled="False"
+                   HeightRequest="48" />
+
+            <Entry Placeholder="סיסמה"
+                   Text="{Binding Password}"
+                   IsPassword="True"
+                   ReturnCommand="{Binding LoginCommand}"
+                   HeightRequest="48" />
+
+            <Label Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}"
+                   TextColor="#D9534F"
+                   HorizontalTextAlignment="Center" />
+
+            <Button Text="כניסה"
+                    Command="{Binding LoginCommand}"
+                    IsEnabled="{Binding IsNotLoading}"
+                    HeightRequest="50" />
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}" />
+
+            <Button Text="אין לי חשבון, להרשמה"
+                    Command="{Binding GoToRegisterCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="{StaticResource Primary}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

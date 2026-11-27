@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Views.ClassifyPage"
+             xmlns:vm="clr-namespace:ViewModels"
+             xmlns:models="clr-namespace:Models"
+             x:DataType="vm:ClassifyViewModel"
+             FlowDirection="RightToLeft"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Border HeightRequest="280"
+                    StrokeShape="RoundRectangle 16"
+                    Stroke="LightGray"
+                    BackgroundColor="#F4F6FA">
+                <Grid>
+                    <Label Text="📷"
+                           FontSize="60"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           IsVisible="{Binding HasNoImage}" />
+                    <Image Source="{Binding ImagePath}"
+                           Aspect="AspectFit"
+                           IsVisible="{Binding HasImage}" />
+                </Grid>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Grid.Column="0"
+                        Text="צילום"
+                        Command="{Binding TakePhotoCommand}"
+                        IsEnabled="{Binding IsNotLoading}"
+                        IsVisible="{Binding CanTakePhoto}"
+                        HeightRequest="50" />
+                <Button Grid.Column="1"
+                        Text="מהגלריה"
+                        Command="{Binding PickPhotoCommand}"
+                        IsEnabled="{Binding IsNotLoading}"
+                        HeightRequest="50" />
+            </Grid>
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}" />
+
+            <Label Text="{Binding StatusMessage}"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center" />
+
+            <VerticalStackLayout Spacing="10"
+                                 IsVisible="{Binding HasResult}"
+                                 BindableLayout.ItemsSource="{Binding Predictions}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:Prediction">
+                        <Border StrokeShape="RoundRectangle 10" Padding="12" Stroke="LightGray">
+                            <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="6">
+                                <Label Grid.Column="0" Text="{Binding Rank, StringFormat='#{0}'}" FontAttributes="Bold" />
+                                <Label Grid.Column="1" Text="{Binding DisplayLabel}" FontSize="16" />
+                                <Label Grid.Column="2" Text="{Binding ConfidenceText}" FontAttributes="Bold" />
+                                <ProgressBar Grid.Row="1" Grid.ColumnSpan="3"
+                                             Progress="{Binding Confidence}"
+                                             ProgressColor="{Binding Confidence, Converter={StaticResource ConfidenceToColor}}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="8" IsVisible="{Binding HasResult}">
+                <Label Text="הזיהוי נכון?" HorizontalOptions="Center" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <Button Grid.Column="0"
+                            Text="כן 👍"
+                            Command="{Binding MarkCorrectCommand}"
+                            BackgroundColor="#2E9E5B"
+                            TextColor="White" />
+                    <Button Grid.Column="1"
+                            Text="לא, לתקן"
+                            Command="{Binding MarkWrongCommand}"
+                            BackgroundColor="#D9534F"
+                            TextColor="White" />
+                </Grid>
+                <Label Text="{Binding Result.IsCorrect, Converter={StaticResource FeedbackToText}}"
+                       HorizontalOptions="Center"
+                       TextColor="Gray" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
