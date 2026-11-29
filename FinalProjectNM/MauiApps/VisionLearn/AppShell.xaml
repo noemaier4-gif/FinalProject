@@ -4,30 +4,73 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:Views"
+    xmlns:vm="clr-namespace:ViewModels"
+    x:DataType="vm:AppShellViewModel"
     FlowDirection="RightToLeft"
-    Shell.FlyoutBehavior="Disabled"
+    Shell.FlyoutBehavior="Flyout"
     Title="VisionLearn">
 
-    <ShellContent
-        Route="LoginPage"
-        Shell.NavBarIsVisible="False"
-        ContentTemplate="{DataTemplate views:LoginPage}" />
+    <Shell.FlyoutHeader>
+        <Label Text="{Binding HeaderText}"
+               FontSize="20"
+               FontAttributes="Bold"
+               Padding="20" />
+    </Shell.FlyoutHeader>
 
-    <TabBar Route="main">
-        <ShellContent
-            Title="זיהוי"
-            Route="ClassifyPage"
-            ContentTemplate="{DataTemplate views:ClassifyPage}" />
+    <FlyoutItem Title="ברוכים הבאים">
+        <ShellContent Title="ברוכים הבאים" Route="WelcomePage" ContentTemplate="{DataTemplate views:WelcomePage}" />
+    </FlyoutItem>
 
-        <ShellContent
-            Title="היסטוריה"
-            Route="HistoryPage"
-            ContentTemplate="{DataTemplate views:HistoryPage}" />
+    <FlyoutItem Title="אודות">
+        <ShellContent Title="אודות" Route="AboutPage" ContentTemplate="{DataTemplate views:AboutPage}" />
+    </FlyoutItem>
 
-        <ShellContent
-            Title="פרופיל"
-            Route="ProfilePage"
-            ContentTemplate="{DataTemplate views:ProfilePage}" />
-    </TabBar>
+    <FlyoutItem Title="טיפים לצילום">
+        <ShellContent Title="טיפים לצילום" Route="TipsPage" ContentTemplate="{DataTemplate views:TipsPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="צור קשר">
+        <ShellContent Title="צור קשר" Route="ContactPage" ContentTemplate="{DataTemplate views:ContactPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="התחברות" IsVisible="{Binding IsGuest}">
+        <ShellContent Title="התחברות" Route="LoginPage" ContentTemplate="{DataTemplate views:LoginPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="הרשמה" IsVisible="{Binding IsGuest}">
+        <ShellContent Title="הרשמה" Route="RegisterPage" ContentTemplate="{DataTemplate views:RegisterPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="זיהוי תמונה" IsVisible="{Binding IsLoggedIn}">
+        <ShellContent Title="זיהוי תמונה" Route="ClassifyPage" ContentTemplate="{DataTemplate views:ClassifyPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="ההיסטוריה שלי" IsVisible="{Binding IsLoggedIn}">
+        <ShellContent Title="ההיסטוריה שלי" Route="HistoryPage" ContentTemplate="{DataTemplate views:HistoryPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="פרטי זיהוי" IsVisible="{Binding IsLoggedIn}">
+        <ShellContent Title="פרטי זיהוי" Route="ScanDetailsPage" ContentTemplate="{DataTemplate views:ScanDetailsPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="עדכון פרטים" IsVisible="{Binding IsLoggedIn}">
+        <ShellContent Title="עדכון פרטים" Route="ProfilePage" ContentTemplate="{DataTemplate views:ProfilePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="שינוי סיסמה" IsVisible="{Binding IsLoggedIn}">
+        <ShellContent Title="שינוי סיסמה" Route="ChangePasswordPage" ContentTemplate="{DataTemplate views:ChangePasswordPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="ניהול משתמשים" IsVisible="{Binding IsAdmin}">
+        <ShellContent Title="ניהול משתמשים" Route="AdminPage" ContentTemplate="{DataTemplate views:AdminPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="פניות" IsVisible="{Binding IsAdmin}">
+        <ShellContent Title="פניות" Route="MessagesPage" ContentTemplate="{DataTemplate views:MessagesPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="התנתקות" IsVisible="{Binding IsLoggedIn}">
+        <ShellContent Title="התנתקות" Route="LogoutPage" ContentTemplate="{DataTemplate views:LogoutPage}" />
+    </FlyoutItem>
 
 </Shell>

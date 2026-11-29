@@ -1,99 +1,85 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using Services;
+using System.Windows.Input;
 
-namespace ViewModels
+namespace ViewModels;
+
+public abstract class BaseViewModel : INotifyPropertyChanged
 {
-    public abstract class BaseViewModel : INotifyPropertyChanged
+    private bool _isLoading;
+    private string _title = string.Empty;
+    private string _description = string.Empty;
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    public ICommand GoHomeCommand { get; }
+
+    protected BaseViewModel()
     {
-        private bool _isLoading;
-        private string _title = string.Empty;
+        GoHomeCommand = new Command(async () => await Shell.Current.GoToAsync("//WelcomePage"));
+    }
 
-        public event PropertyChangedEventHandler? PropertyChanged;
-
-        public bool IsLoading
+    public bool IsLoading
+    {
+        get => _isLoading;
+        set
         {
-            get => _isLoading;
-            set
+            if (_isLoading != value)
             {
-                if (SetProperty(ref _isLoading, value))
-                {
-                    OnPropertyChanged(nameof(IsNotLoading));
-                }
+                _isLoading = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(IsNotLoading));
             }
         }
+    }
 
-        public bool IsNotLoading => !IsLoading;
+    public bool IsNotLoading => !IsLoading;
 
-        public string Title
+    public string Title
+    {
+        get => _title;
+        set
         {
-            get => _title;
-            set => SetProperty(ref _title, value);
-        }
-
-        protected bool SetProperty<T>(ref T field, T value, [CallerMemberName] string? propertyName = null)
-        {
-            if (EqualityComparer<T>.Default.Equals(field, value))
+            if (_title != value)
             {
-                return false;
-            }
-
-            field = value;
-            OnPropertyChanged(propertyName);
-            return true;
-        }
-
-        protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
-
-        protected async Task RunBusyAsync(Func<Task> action)
-        {
-            if (IsLoading)
-            {
-                return;
-            }
-
-            IsLoading = true;
-            try
-            {
-                await action();
-            }
-            catch (ApiException ex) when (ex.IsUnauthorized)
-            {
-                await ShowAlertAsync("החיבור פג", "צריך להתחבר מחדש", "אישור");
-                await Shell.Current.GoToAsync("//LoginPage");
-            }
-            catch (ApiException ex)
-            {
-                await ShowAlertAsync("שגיאה", ex.Message, "אישור");
-            }
-            catch (PermissionException ex)
-            {
-                await ShowAlertAsync("הרשאות", ex.Message, "אישור");
-            }
-            finally
-            {
-                IsLoading = false;
+                _title = value;
+                OnPropertyChanged();
             }
         }
+    }
 
-        protected static async Task ShowAlertAsync(string title, string message, string cancel)
+    public string Description
+    {
+        get => _description;
+        set
         {
-            if (Shell.Current != null)
+            if (_description != value)
             {
-                await Shell.Current.DisplayAlertAsync(title, message, cancel);
+                _description = value;
+                OnPropertyChanged();
             }
         }
+    }
 
-        protected static async Task<bool> ShowConfirmAsync(string title, string message, string accept, string cancel)
+    protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    }
+
+    protected static async Task ShowAlertAsync(string title, string message, string cancel)
+    {
+        if (Shell.Current != null)
         {
-            if (Shell.Current != null)
-            {
-                return await Shell.Current.DisplayAlertAsync(title, message, accept, cancel);
-            }
-            return false;
+            await Shell.Current.DisplayAlertAsync(title, message, cancel);
         }
+    }
+
+    protected static async Task<bool> ShowConfirmAsync(string title, string message, string accept, string cancel)
+    {
+        if (Shell.Current != null)
+        {
+            return await Shell.Current.DisplayAlertAsync(title, message, accept, cancel);
+        }
+        return false;
     }
 }

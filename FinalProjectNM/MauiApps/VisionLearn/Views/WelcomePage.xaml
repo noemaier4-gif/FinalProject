@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Views.WelcomePage"
+             xmlns:vm="clr-namespace:ViewModels"
+             xmlns:models="clr-namespace:Models"
+             x:DataType="vm:WelcomeViewModel"
+             FlowDirection="RightToLeft"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="15">
+
+            <Image Source="dotnet_bot.png" HeightRequest="160" />
+
+            <Label Text="{Binding WelcomeText}"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Border Padding="12" Stroke="LightGray" StrokeShape="RoundRectangle 10">
+                <Label Text="{Binding Description}" />
+            </Border>
+
+            <Button Text="התחברות" Command="{Binding GoToLoginCommand}" IsVisible="{Binding IsGuest}" />
+            <Button Text="הרשמה" Command="{Binding GoToRegisterCommand}" IsVisible="{Binding IsGuest}" BackgroundColor="Gray" />
+            <Button Text="לזיהוי תמונה" Command="{Binding GoToClassifyCommand}" IsVisible="{Binding IsLoggedIn}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

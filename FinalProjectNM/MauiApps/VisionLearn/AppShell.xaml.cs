@@ -1,4 +1,4 @@
-using Views;
+using ViewModels;
 
 namespace VisionLearn
 {
@@ -7,8 +7,7 @@ namespace VisionLearn
         public AppShell()
         {
             InitializeComponent();
-            Routing.RegisterRoute(nameof(RegisterPage), typeof(RegisterPage));
-            Routing.RegisterRoute(nameof(ScanDetailsPage), typeof(ScanDetailsPage));
+            BindingContext = new AppShellViewModel();
         }
     }
 }

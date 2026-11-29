@@ -1,3 +1,4 @@
+using Services;
 using ViewModels;
 
 namespace Views
@@ -6,16 +7,21 @@ namespace Views
     {
         private readonly ProfileViewModel _viewModel;
 
+        public ProfilePage() : this(new ProfileViewModel(new DatabaseService()))
+        {
+        }
+
         public ProfilePage(ProfileViewModel viewModel)
         {
             InitializeComponent();
-            BindingContext = _viewModel = viewModel;
+            _viewModel = viewModel;
+            BindingContext = _viewModel;
         }
 
-        protected override async void OnAppearing()
+        protected override void OnAppearing()
         {
             base.OnAppearing();
-            await _viewModel.LoadAsync();
+            _viewModel.Load();
         }
     }
 }

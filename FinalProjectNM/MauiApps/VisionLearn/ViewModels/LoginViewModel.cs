@@ -1,86 +1,103 @@
 using System.Windows.Input;
 using Services;
-using Views;
 
-namespace ViewModels
+namespace ViewModels;
+
+public class LoginViewModel : BaseViewModel
 {
-    public class LoginViewModel : BaseViewModel
+    private readonly DatabaseService _db;
+
+    private string _username = "";
+
+    public string Username
     {
-        private readonly AuthService _auth;
-        private string _username = string.Empty;
-        private string _password = string.Empty;
-        private string _errorMessage = string.Empty;
-
-        public string Username
+        get => _username;
+        set
         {
-            get => _username;
-            set => SetProperty(ref _username, value);
-        }
-
-        public string Password
-        {
-            get => _password;
-            set => SetProperty(ref _password, value);
-        }
-
-        public string ErrorMessage
-        {
-            get => _errorMessage;
-            set
+            if (_username != value)
             {
-                if (SetProperty(ref _errorMessage, value))
-                {
-                    OnPropertyChanged(nameof(HasError));
-                }
+                _username = value;
+                OnPropertyChanged();
             }
         }
+    }
 
-        public bool HasError => !string.IsNullOrEmpty(ErrorMessage);
+    private string _password = "";
 
-        public ICommand LoginCommand { get; }
-        public ICommand GoToRegisterCommand { get; }
-
-        public LoginViewModel(AuthService auth)
+    public string Password
+    {
+        get => _password;
+        set
         {
-            _auth = auth;
-            Title = "התחברות";
-            LoginCommand = new Command(async () => await LoginAsync());
-            GoToRegisterCommand = new Command(async () => await Shell.Current.GoToAsync(nameof(RegisterPage)));
-        }
-
-        public async Task TryAutoLoginAsync()
-        {
-            if (await _auth.TryAutoLoginAsync())
+            if (_password != value)
             {
-                await Shell.Current.GoToAsync("//ClassifyPage");
+                _password = value;
+                OnPropertyChanged();
             }
         }
+    }
 
-        private async Task LoginAsync()
+    private string _errorMessage = "";
+
+    public string ErrorMessage
+    {
+        get => _errorMessage;
+        set
         {
-            ErrorMessage = string.Empty;
-
-            if (string.IsNullOrWhiteSpace(Username) || string.IsNullOrEmpty(Password))
+            if (_errorMessage != value)
             {
-                ErrorMessage = "צריך למלא שם משתמש וסיסמה";
+                _errorMessage = value;
+                OnPropertyChanged();
+            }
+        }
+    }
+
+    public ICommand LoginCommand { get; }
+    public ICommand GoToRegisterCommand { get; }
+
+    public LoginViewModel(DatabaseService db)
+    {
+        _db = db;
+        Title = "התחברות";
+        LoginCommand = new Command(async () => await LoginAsync());
+        GoToRegisterCommand = new Command(async () => await Shell.Current.GoToAsync("//RegisterPage"));
+    }
+
+    private async Task LoginAsync()
+    {
+        ErrorMessage = "";
+
+        if (string.IsNullOrWhiteSpace(Username) || string.IsNullOrWhiteSpace(Password))
+        {
+            ErrorMessage = "צריך למלא שם משתמש וסיסמה";
+            return;
+        }
+
+        IsLoading = true;
+        try
+        {
+            var user = await _db.GetUserByUsernameAsync(Username.Trim().ToLower());
+
+            if (user == null || user.PasswordHash != PasswordHelper.Hash(Password))
+            {
+                ErrorMessage = "שם משתמש או סיסמה שגויים";
                 return;
             }
 
-            IsLoading = true;
-            try
+            if (user.IsLocked)
             {
-                await _auth.LoginAsync(Username, Password);
-                Password = string.Empty;
-                await Shell.Current.GoToAsync("//ClassifyPage");
+                ErrorMessage = "המשתמש חסום. אפשר לפנות למנהל דרך מסך צור קשר";
+                return;
             }
-            catch (ApiException ex)
-            {
-                ErrorMessage = ex.Message;
-            }
-            finally
-            {
-                IsLoading = false;
-            }
+
+            Session.CurrentUser = user;
+            Username = "";
+            Password = "";
+            await Shell.Current.GoToAsync("//WelcomePage");
+        }
+        finally
+        {
+            IsLoading = false;
         }
     }
 }

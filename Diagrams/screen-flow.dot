@@ -1,30 +1,19 @@
 digraph ScreenFlow {
-  rankdir=TB;
-  node [fontname="DejaVu Sans", fontsize=12, shape=box, style="rounded,filled", fillcolor="#EAF1FF", color="#2B5CD4"];
-  edge [fontname="DejaVu Sans", fontsize=10];
-
-  Start [label="פתיחת האפליקציה", shape=oval, fillcolor="#FFFFFF"];
-  Login [label="מסך התחברות\nLoginPage"];
-  Register [label="מסך הרשמה\nRegisterPage"];
-
-  subgraph cluster_tabs {
-    label="TabBar (לשוניות)"; fontname="DejaVu Sans"; style="rounded,dashed"; color="gray";
-    Classify [label="מסך זיהוי\nClassifyPage"];
-    History [label="מסך היסטוריה\nHistoryPage"];
-    Profile [label="מסך פרופיל\nProfilePage"];
-  }
-
-  Details [label="מסך פרטי זיהוי\nScanDetailsPage"];
-
-  Start -> Login;
-  Login -> Classify [label="טוקן שמור ותקף\n(כניסה אוטומטית)", style=dashed];
-  Login -> Register [label="אין לי חשבון"];
-  Register -> Login [label="חזרה"];
-  Login -> Classify [label="התחברות הצליחה"];
-  Register -> Classify [label="הרשמה הצליחה"];
-  Classify -> History [dir=both, label="לשונית"];
-  History -> Profile [dir=both, label="לשונית"];
-  History -> Details [label="בחירת פריט"];
-  Details -> History [label="חזרה / אחרי מחיקה"];
-  Profile -> Login [label="התנתקות"];
+  rankdir=LR; newrank=true;
+  node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF"];
+  edge [fontname="DejaVu Sans", fontsize=9];
+  subgraph cluster_guest { label="כולם (אורח, רשום, מנהל)"; fontname="DejaVu Sans"; style="rounded,filled"; fillcolor="#EAF1FF";
+    Welcome [label="ברוכים הבאים\nWelcomePage"]; About [label="אודות\nAboutPage"]; Tips [label="טיפים לצילום\nTipsPage"]; Contact [label="צור קשר\nContactPage"]; }
+  subgraph cluster_only_guest { label="אורח בלבד"; fontname="DejaVu Sans"; style="rounded,filled"; fillcolor="#FFF7E0";
+    Login [label="התחברות\nLoginPage"]; Register [label="הרשמה\nRegisterPage"]; }
+  subgraph cluster_user { label="משתמש רשום ומנהל"; fontname="DejaVu Sans"; style="rounded,filled"; fillcolor="#EFFAF2";
+    Classify [label="זיהוי תמונה\nClassifyPage"]; History [label="ההיסטוריה שלי\nHistoryPage"]; Details [label="פרטי זיהוי\nScanDetailsPage"];
+    Profile [label="עדכון פרטים\nProfilePage"]; ChangePwd [label="שינוי סיסמה\nChangePasswordPage"]; Logout [label="התנתקות\nLogoutPage"]; }
+  subgraph cluster_admin { label="מנהל בלבד"; fontname="DejaVu Sans"; style="rounded,filled"; fillcolor="#F3E8FF";
+    Admin [label="ניהול משתמשים\nAdminPage"]; Messages [label="פניות\nMessagesPage"]; }
+  Welcome -> Login; Welcome -> Register; Login -> Register [label="אין לי חשבון"];
+  Login -> Welcome [label="התחברות הצליחה", style=dashed]; Register -> Welcome [label="הרשמה הצליחה", style=dashed];
+  Welcome -> Classify [label="משתמש מחובר"]; Classify -> History; History -> Details;
+  Profile -> ChangePwd; Logout -> Welcome [style=dashed];
+  Contact -> Messages [label="הפנייה נשמרת", style=dotted];
 }

@@ -2,17 +2,14 @@ namespace VisionLearn
 {
     public partial class App : Application
     {
-        private readonly AppShell _shell;
-
-        public App(AppShell shell)
+        public App()
         {
             InitializeComponent();
-            _shell = shell;
         }
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(_shell);
+            return new Window(new AppShell());
         }
     }
 }

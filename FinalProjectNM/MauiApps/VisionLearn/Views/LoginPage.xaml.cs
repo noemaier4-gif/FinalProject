@@ -1,21 +1,18 @@
+using Services;
 using ViewModels;
 
 namespace Views
 {
     public partial class LoginPage : ContentPage
     {
-        private readonly LoginViewModel _viewModel;
+        public LoginPage() : this(new LoginViewModel(new DatabaseService()))
+        {
+        }
 
         public LoginPage(LoginViewModel viewModel)
         {
             InitializeComponent();
-            BindingContext = _viewModel = viewModel;
-        }
-
-        protected override async void OnAppearing()
-        {
-            base.OnAppearing();
-            await _viewModel.TryAutoLoginAsync();
+            BindingContext = viewModel;
         }
     }
 }
