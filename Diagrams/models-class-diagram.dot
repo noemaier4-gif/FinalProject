@@ -1,0 +1,23 @@
+digraph Models {
+  rankdir=TB; newrank=true;
+  node [shape=record, fontname="DejaVu Sans Mono", fontsize=9, style=filled, fillcolor="#FFFFFF"];
+  edge [fontname="DejaVu Sans", fontsize=9];
+  subgraph cluster_t { label="מודלים טבלאיים [Table]"; fontname="DejaVu Sans"; style="rounded,filled"; fillcolor="#EAF1FF";
+    User [label="{User  [Table(\"Users\")]|+ Id : int  [PK, AutoIncrement]\l+ FullName : string  [NotNull]\l+ Username : string  [Unique, NotNull]\l+ Email : string  [NotNull]\l+ PasswordHash : string  [NotNull]\l+ Role : string  [NotNull]\l+ IsLocked : bool\l+ CreatedAt : DateTime\l|[Ignore] IsAdmin, RoleText, StatusText\l}"];
+    Scan [label="{Scan  [Table(\"Scans\")]|+ Id : int  [PK, AutoIncrement]\l+ UserId : int  [Indexed, NotNull]\l+ ImagePath : string  [NotNull]\l+ TopLabel : string  [Indexed, NotNull]\l+ TopScore : double\l+ IsCorrect : bool?\l+ CorrectLabel : string?\l+ CreatedAt : DateTime\l|[Ignore] ScoreText, DateText, FeedbackText\l}"];
+    Pred [label="{Prediction  [Table(\"Predictions\")]|+ Id : int  [PK, AutoIncrement]\l+ ScanId : int  [Indexed, NotNull]\l+ Rank : int\l+ Label : string  [NotNull]\l+ Score : double\l|[Ignore] ScoreText\l}"];
+    Msg [label="{ContactMessage  [Table(\"ContactMessages\")]|+ Id : int  [PK, AutoIncrement]\l+ Name, Email, Subject, Message : string\l+ IsHandled : bool  [Indexed]\l+ CreatedAt : DateTime\l|[Ignore] StatusText, DateText\l}"];
+  }
+  subgraph cluster_h { label="מודלים שאינם טבלאיים"; fontname="DejaVu Sans"; style="rounded,filled"; fillcolor="#FFF7E0";
+    Session [label="{\<\<static\>\> AppSession|+ CurrentUser : User?\l+ IsLoggedIn : bool\l+ IsAdmin : bool\l+ Changed : event\l}"];
+    Auth [label="{AuthResult|+ IsSuccess : bool\l+ ErrorMessage : string\l+ AuthenticatedUser : User?\l}"];
+    Stats [label="{ScanStats|+ TotalScans, CorrectScans, WrongScans : int\l+ AverageScore : double\l+ MostCommonLabel : string\l+ AccuracyPercentage : double\l}"];
+    Sort [label="{\<\<enum\>\> ScanSortOption|NewestFirst, OldestFirst,\lHighestScore, Alphabetical\l}"];
+    Filter [label="{ScanFilterCriteria|+ SearchText : string\l+ OnlyWithoutFeedback : bool\l+ SortBy : ScanSortOption\l}"];
+  }
+  User -> Scan [label="1      *  (UserId)", arrowhead=vee];
+  Scan -> Pred [label="1      *  (ScanId)", arrowhead=vee];
+  Session -> User [style=dashed, arrowhead=vee];
+  Auth -> User [style=dashed, arrowhead=vee];
+  Filter -> Sort [style=dashed, arrowhead=vee];
+}
