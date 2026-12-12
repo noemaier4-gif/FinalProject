@@ -95,10 +95,10 @@ public class ContactViewModel : BaseViewModel
 
     public void Load()
     {
-        if (Session.CurrentUser != null && Name == "" && Email == "")
+        if (AppSession.CurrentUser != null && Name == "" && Email == "")
         {
-            Name = Session.CurrentUser.FullName;
-            Email = Session.CurrentUser.Email;
+            Name = AppSession.CurrentUser.FullName;
+            Email = AppSession.CurrentUser.Email;
         }
     }
 

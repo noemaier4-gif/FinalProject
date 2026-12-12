@@ -152,7 +152,7 @@ public class RegisterViewModel : BaseViewModel
             };
             await _db.AddUserAsync(user);
 
-            Session.CurrentUser = await _db.GetUserByUsernameAsync(username);
+            AppSession.CurrentUser = await _db.GetUserByUsernameAsync(username);
 
             FullName = "";
             Username = "";

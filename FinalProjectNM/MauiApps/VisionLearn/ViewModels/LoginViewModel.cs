@@ -1,3 +1,4 @@
+using Models;
 using System.Windows.Input;
 using Services;
 
@@ -76,21 +77,15 @@ public class LoginViewModel : BaseViewModel
         IsLoading = true;
         try
         {
-            var user = await _db.GetUserByUsernameAsync(Username.Trim().ToLower());
+            AuthResult result = await _db.LoginAsync(Username.Trim().ToLower(), Password);
 
-            if (user == null || user.PasswordHash != PasswordHelper.Hash(Password))
+            if (!result.IsSuccess)
             {
-                ErrorMessage = "שם משתמש או סיסמה שגויים";
+                ErrorMessage = result.ErrorMessage;
                 return;
             }
 
-            if (user.IsLocked)
-            {
-                ErrorMessage = "המשתמש חסום. אפשר לפנות למנהל דרך מסך צור קשר";
-                return;
-            }
-
-            Session.CurrentUser = user;
+            AppSession.CurrentUser = result.AuthenticatedUser;
             Username = "";
             Password = "";
             await Shell.Current.GoToAsync("//WelcomePage");

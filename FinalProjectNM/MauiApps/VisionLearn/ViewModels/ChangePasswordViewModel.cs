@@ -1,3 +1,4 @@
+using Models;
 using System.Windows.Input;
 using Services;
 
@@ -81,7 +82,7 @@ public class ChangePasswordViewModel : BaseViewModel
     private async Task ChangeAsync()
     {
         ErrorMessage = "";
-        var user = Session.CurrentUser;
+        var user = AppSession.CurrentUser;
         if (user == null)
             return;
 

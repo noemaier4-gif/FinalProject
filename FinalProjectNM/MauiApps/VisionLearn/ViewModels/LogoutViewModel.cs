@@ -1,3 +1,4 @@
+using Models;
 using System.Windows.Input;
 using Services;
 
@@ -16,7 +17,7 @@ public class LogoutViewModel : BaseViewModel
 
     private async Task LogoutAsync()
     {
-        Session.CurrentUser = null;
+        AppSession.CurrentUser = null;
         await Shell.Current.GoToAsync("//WelcomePage");
     }
 }

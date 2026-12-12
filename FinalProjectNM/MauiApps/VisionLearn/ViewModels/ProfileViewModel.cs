@@ -1,3 +1,4 @@
+using Models;
 using System.Windows.Input;
 using Services;
 
@@ -52,9 +53,9 @@ public class ProfileViewModel : BaseViewModel
         }
     }
 
-    public string Username => Session.CurrentUser?.Username ?? "";
+    public string Username => AppSession.CurrentUser?.Username ?? "";
 
-    public string RoleText => Session.CurrentUser?.RoleText ?? "";
+    public string RoleText => AppSession.CurrentUser?.RoleText ?? "";
 
     public ICommand SaveCommand { get; }
     public ICommand GoToChangePasswordCommand { get; }
@@ -69,11 +70,11 @@ public class ProfileViewModel : BaseViewModel
 
     public void Load()
     {
-        if (Session.CurrentUser == null)
+        if (AppSession.CurrentUser == null)
             return;
 
-        FullName = Session.CurrentUser.FullName;
-        Email = Session.CurrentUser.Email;
+        FullName = AppSession.CurrentUser.FullName;
+        Email = AppSession.CurrentUser.Email;
         ErrorMessage = "";
         OnPropertyChanged(nameof(Username));
         OnPropertyChanged(nameof(RoleText));
@@ -83,7 +84,7 @@ public class ProfileViewModel : BaseViewModel
     {
         ErrorMessage = "";
 
-        if (Session.CurrentUser == null)
+        if (AppSession.CurrentUser == null)
             return;
 
         if (string.IsNullOrWhiteSpace(FullName))
@@ -98,12 +99,12 @@ public class ProfileViewModel : BaseViewModel
             return;
         }
 
-        await _db.UpdateUserDetailsAsync(Session.CurrentUser.Id, FullName.Trim(), Email.Trim());
+        await _db.UpdateUserDetailsAsync(AppSession.CurrentUser.Id, FullName.Trim(), Email.Trim());
 
-        var user = Session.CurrentUser;
+        var user = AppSession.CurrentUser;
         user.FullName = FullName.Trim();
         user.Email = Email.Trim();
-        Session.CurrentUser = user;
+        AppSession.CurrentUser = user;
 
         await ShowAlertAsync("עדכון פרטים", "הפרטים נשמרו", "אישור");
     }

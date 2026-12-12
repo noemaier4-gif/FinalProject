@@ -1,28 +1,29 @@
+using Models;
 using Services;
 
 namespace ViewModels;
 
 public class AppShellViewModel : BaseViewModel
 {
-    public bool IsGuest => !Session.IsLoggedIn;
+    public bool IsGuest => !AppSession.IsLoggedIn;
 
-    public bool IsLoggedIn => Session.IsLoggedIn;
+    public bool IsLoggedIn => AppSession.IsLoggedIn;
 
-    public bool IsAdmin => Session.IsAdmin;
+    public bool IsAdmin => AppSession.IsAdmin;
 
     public string HeaderText
     {
         get
         {
-            if (Session.CurrentUser == null)
+            if (AppSession.CurrentUser == null)
                 return "שלום אורח";
-            return "שלום " + Session.CurrentUser.FullName;
+            return "שלום " + AppSession.CurrentUser.FullName;
         }
     }
 
     public AppShellViewModel()
     {
-        Session.Changed += OnSessionChanged;
+        AppSession.Changed += OnSessionChanged;
     }
 
     private void OnSessionChanged()

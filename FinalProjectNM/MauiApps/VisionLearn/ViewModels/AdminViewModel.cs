@@ -56,7 +56,7 @@ public class AdminViewModel : BaseViewModel
     {
         SelectedUser = null;
 
-        if (Session.CurrentUser != null && user.Id == Session.CurrentUser.Id)
+        if (AppSession.CurrentUser != null && user.Id == AppSession.CurrentUser.Id)
         {
             await ShowAlertAsync("ניהול משתמשים", "אי אפשר לשנות את המשתמש שאתה מחובר איתו", "אישור");
             return;

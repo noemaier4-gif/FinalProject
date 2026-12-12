@@ -1,3 +1,4 @@
+using Models;
 using System.Windows.Input;
 using Services;
 
@@ -9,15 +10,15 @@ public class WelcomeViewModel : BaseViewModel
     {
         get
         {
-            if (Session.CurrentUser == null)
+            if (AppSession.CurrentUser == null)
                 return "ברוכים הבאים ל-VisionLearn!";
-            return "שלום " + Session.CurrentUser.FullName + ", טוב לראות אותך!";
+            return "שלום " + AppSession.CurrentUser.FullName + ", טוב לראות אותך!";
         }
     }
 
-    public bool IsGuest => !Session.IsLoggedIn;
+    public bool IsGuest => !AppSession.IsLoggedIn;
 
-    public bool IsLoggedIn => Session.IsLoggedIn;
+    public bool IsLoggedIn => AppSession.IsLoggedIn;
 
     public ICommand GoToLoginCommand { get; }
     public ICommand GoToRegisterCommand { get; }

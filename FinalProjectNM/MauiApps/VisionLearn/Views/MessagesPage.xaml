@@ -30,7 +30,7 @@
                             <Label Grid.Row="0" Grid.Column="0" Text="{Binding Subject}" FontAttributes="Bold" />
                             <Label Grid.Row="0" Grid.Column="1" Text="{Binding StatusText}" />
                             <Label Grid.Row="1" Grid.Column="0" Text="{Binding Name}" TextColor="Gray" />
-                            <Label Grid.Row="1" Grid.Column="1" Text="{Binding CreatedAt}" FontSize="12" TextColor="Gray" />
+                            <Label Grid.Row="1" Grid.Column="1" Text="{Binding DateText}" FontSize="12" TextColor="Gray" />
                         </Grid>
                     </Border>
                 </DataTemplate>
