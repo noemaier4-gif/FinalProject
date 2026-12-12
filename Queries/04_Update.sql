@@ -6,4 +6,6 @@ UPDATE Users SET Role = 'Admin' WHERE Id = 2;
 
 UPDATE Users SET IsLocked = 1 WHERE Id = 2;
 
+UPDATE Scans SET IsCorrect = 0, CorrectLabel = 'labrador' WHERE Id = 1;
+
 UPDATE ContactMessages SET IsHandled = 1 WHERE Id = 1;
