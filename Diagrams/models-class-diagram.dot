@@ -10,7 +10,6 @@ digraph Models {
   }
   subgraph cluster_h { label="מודלים שאינם טבלאיים"; fontname="DejaVu Sans"; style="rounded,filled"; fillcolor="#FFF7E0";
     Session [label="{\<\<static\>\> AppSession|+ CurrentUser : User?\l+ IsLoggedIn : bool\l+ IsAdmin : bool\l+ Changed : event\l}"];
-    Auth [label="{AuthResult|+ IsSuccess : bool\l+ ErrorMessage : string\l+ AuthenticatedUser : User?\l}"];
     Stats [label="{ScanStats|+ TotalScans, CorrectScans, WrongScans : int\l+ AverageScore : double\l+ MostCommonLabel : string\l+ AccuracyPercentage : double\l}"];
     Sort [label="{\<\<enum\>\> ScanSortOption|NewestFirst, OldestFirst,\lHighestScore, Alphabetical\l}"];
     Filter [label="{ScanFilterCriteria|+ SearchText : string\l+ OnlyWithoutFeedback : bool\l+ SortBy : ScanSortOption\l}"];
@@ -18,6 +17,5 @@ digraph Models {
   User -> Scan [label="1      *  (UserId)", arrowhead=vee];
   Scan -> Pred [label="1      *  (ScanId)", arrowhead=vee];
   Session -> User [style=dashed, arrowhead=vee];
-  Auth -> User [style=dashed, arrowhead=vee];
   Filter -> Sort [style=dashed, arrowhead=vee];
 }

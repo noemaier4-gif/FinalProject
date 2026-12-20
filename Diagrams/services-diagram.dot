@@ -1,0 +1,16 @@
+digraph Services {
+  rankdir=TB;
+  node [shape=record, fontname="DejaVu Sans Mono", fontsize=9, style=filled, fillcolor="#FFFFFF"];
+  edge [fontname="DejaVu Sans", fontsize=9];
+  VMs [label="{ViewModels|LoginViewModel, RegisterViewModel,\lProfileViewModel, ChangePasswordViewModel,\lAdminViewModel, ContactViewModel,\lMessagesViewModel\l}", fillcolor="#EAF1FF"];
+  I [label="{\<\<interface\>\>\nIDatabaseService|+ InitializeAsync()\l+ GetUserAsync(username)\l+ RegisterUserAsync(user)\l+ ValidateUserAsync(username, password)\l+ DoesUserExistAsync(username)\l+ GetAllUsersAsync(), UpdateRoleAsync(), SetLockedAsync(),\l  DeleteUserAsync(), UpdateUserDetailsAsync(), UpdatePasswordAsync()\l+ GetScansByUserAsync(), GetScanByIdAsync(), SaveScanAsync(),\l  DeleteScanAsync(), UpdateFeedbackAsync()\l+ GetPredictionsByScanAsync(), SavePredictionAsync()\l+ GetScanStatsAsync(userId)\l+ GetMessagesAsync(), AddMessageAsync(),\l  MarkMessageHandledAsync(), DeleteMessageAsync()\l}", fillcolor="#FFF7E0"];
+  S [label="{SQLiteDatabaseService|- _connection : SQLiteAsyncConnection?\l- _databasePath : string\l- _flags : SQLiteOpenFlags\l|+ InitializeAsync()\l- SeedInitialDataAsync()\l+ all IDatabaseService methods\l}", fillcolor="#EFFAF2"];
+  C [label="{\<\<static\>\> Constants|+ DatabaseFilename = \"VisionDB.db3\"\l+ Flags : SQLiteOpenFlags\l+ DatabasePath\l}"];
+  DB [label="VisionDB.db3\n(SQLite)", shape=cylinder, fontname="DejaVu Sans"];
+  DI [label="MauiProgram\nAddSingleton\<IDatabaseService, SQLiteDatabaseService\>()", shape=note, fontname="DejaVu Sans"];
+  VMs -> I [label="הזרקה בבנאי", style=dashed, arrowhead=vee];
+  S -> I [arrowhead=empty, style=dashed, label="מממשת"];
+  S -> C [style=dashed, arrowhead=vee];
+  S -> DB [arrowhead=vee];
+  DI -> S [style=dotted, arrowhead=vee];
+}
