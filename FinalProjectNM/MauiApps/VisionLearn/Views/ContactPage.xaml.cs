@@ -7,7 +7,7 @@ namespace Views
     {
         private readonly ContactViewModel _viewModel;
 
-        public ContactPage() : this(new ContactViewModel(new DatabaseService()))
+        public ContactPage() : this(new ContactViewModel(new SQLiteDatabaseService()))
         {
         }
 

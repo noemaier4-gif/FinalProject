@@ -5,7 +5,7 @@ namespace Views
 {
     public partial class ChangePasswordPage : ContentPage
     {
-        public ChangePasswordPage() : this(new ChangePasswordViewModel(new DatabaseService()))
+        public ChangePasswordPage() : this(new ChangePasswordViewModel(new SQLiteDatabaseService()))
         {
         }
 

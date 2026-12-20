@@ -7,7 +7,7 @@ namespace Views
     {
         private readonly AdminViewModel _viewModel;
 
-        public AdminPage() : this(new AdminViewModel(new DatabaseService()))
+        public AdminPage() : this(new AdminViewModel(new SQLiteDatabaseService()))
         {
         }
 

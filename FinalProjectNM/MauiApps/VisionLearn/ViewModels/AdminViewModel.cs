@@ -1,3 +1,4 @@
+using VisionLearn;
 using System.Collections.ObjectModel;
 using Models;
 using Services;
@@ -6,12 +7,12 @@ namespace ViewModels;
 
 public class AdminViewModel : BaseViewModel
 {
-    private readonly DatabaseService _db;
+    private readonly IDatabaseService _db;
     private User? _selectedUser;
 
     public ObservableCollection<User> Users { get; } = new ObservableCollection<User>();
 
-    public string DatabasePath => DatabaseService.DatabasePath;
+    public string DatabasePath => Constants.DatabasePath;
 
     public User? SelectedUser
     {
@@ -27,7 +28,7 @@ public class AdminViewModel : BaseViewModel
         }
     }
 
-    public AdminViewModel(DatabaseService db)
+    public AdminViewModel(IDatabaseService db)
     {
         _db = db;
         Title = "ניהול משתמשים";

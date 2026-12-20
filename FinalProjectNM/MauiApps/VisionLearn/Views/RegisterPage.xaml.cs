@@ -5,7 +5,7 @@ namespace Views
 {
     public partial class RegisterPage : ContentPage
     {
-        public RegisterPage() : this(new RegisterViewModel(new DatabaseService()))
+        public RegisterPage() : this(new RegisterViewModel(new SQLiteDatabaseService()))
         {
         }
 

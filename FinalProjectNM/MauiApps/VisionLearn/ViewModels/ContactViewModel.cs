@@ -6,7 +6,7 @@ namespace ViewModels;
 
 public class ContactViewModel : BaseViewModel
 {
-    private readonly DatabaseService _db;
+    private readonly IDatabaseService _db;
 
     private string _name = "";
 
@@ -85,7 +85,7 @@ public class ContactViewModel : BaseViewModel
 
     public ICommand SendCommand { get; }
 
-    public ContactViewModel(DatabaseService db)
+    public ContactViewModel(IDatabaseService db)
     {
         _db = db;
         Title = "צור קשר";

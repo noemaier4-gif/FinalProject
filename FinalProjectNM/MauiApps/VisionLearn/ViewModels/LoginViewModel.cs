@@ -6,7 +6,7 @@ namespace ViewModels;
 
 public class LoginViewModel : BaseViewModel
 {
-    private readonly DatabaseService _db;
+    private readonly IDatabaseService _db;
 
     private string _username = "";
 
@@ -56,7 +56,7 @@ public class LoginViewModel : BaseViewModel
     public ICommand LoginCommand { get; }
     public ICommand GoToRegisterCommand { get; }
 
-    public LoginViewModel(DatabaseService db)
+    public LoginViewModel(IDatabaseService db)
     {
         _db = db;
         Title = "התחברות";
@@ -77,15 +77,22 @@ public class LoginViewModel : BaseViewModel
         IsLoading = true;
         try
         {
-            AuthResult result = await _db.LoginAsync(Username.Trim().ToLower(), Password);
+            var user = await _db.ValidateUserAsync(Username, Password);
 
-            if (!result.IsSuccess)
+            if (user == null)
             {
-                ErrorMessage = result.ErrorMessage;
+                ErrorMessage = "שם משתמש או סיסמה שגויים";
                 return;
             }
 
-            AppSession.CurrentUser = result.AuthenticatedUser;
+            if (user.IsLocked)
+            {
+                ErrorMessage = "המשתמש חסום. אפשר לפנות למנהל דרך מסך צור קשר";
+                return;
+            }
+
+            AppSession.CurrentUser = user;
+            await ShowAlertAsync("ברוך הבא", "שלום " + user.FullName + "!", "כניסה");
             Username = "";
             Password = "";
             await Shell.Current.GoToAsync("//WelcomePage");

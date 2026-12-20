@@ -6,7 +6,7 @@ namespace ViewModels;
 
 public class RegisterViewModel : BaseViewModel
 {
-    private readonly DatabaseService _db;
+    private readonly IDatabaseService _db;
 
     private string _fullName = "";
 
@@ -102,7 +102,7 @@ public class RegisterViewModel : BaseViewModel
 
     public ICommand RegisterCommand { get; }
 
-    public RegisterViewModel(DatabaseService db)
+    public RegisterViewModel(IDatabaseService db)
     {
         _db = db;
         Title = "הרשמה";
@@ -135,9 +135,7 @@ public class RegisterViewModel : BaseViewModel
         IsLoading = true;
         try
         {
-            string username = Username.Trim().ToLower();
-
-            if (await _db.UsernameExistsAsync(username))
+            if (await _db.DoesUserExistAsync(Username))
             {
                 ErrorMessage = "שם המשתמש כבר תפוס";
                 return;
@@ -146,13 +144,19 @@ public class RegisterViewModel : BaseViewModel
             var user = new User
             {
                 FullName = FullName.Trim(),
-                Username = username,
+                Username = Username.Trim(),
                 Email = Email.Trim(),
                 PasswordHash = PasswordHelper.Hash(Password)
             };
-            await _db.AddUserAsync(user);
 
-            AppSession.CurrentUser = await _db.GetUserByUsernameAsync(username);
+            bool saved = await _db.RegisterUserAsync(user);
+            if (!saved)
+            {
+                ErrorMessage = "ההרשמה נכשלה, נסו שוב";
+                return;
+            }
+
+            AppSession.CurrentUser = user;
 
             FullName = "";
             Username = "";

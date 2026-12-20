@@ -5,7 +5,7 @@ namespace Views
 {
     public partial class LoginPage : ContentPage
     {
-        public LoginPage() : this(new LoginViewModel(new DatabaseService()))
+        public LoginPage() : this(new LoginViewModel(new SQLiteDatabaseService()))
         {
         }
 

@@ -6,7 +6,7 @@ namespace ViewModels;
 
 public class MessagesViewModel : BaseViewModel
 {
-    private readonly DatabaseService _db;
+    private readonly IDatabaseService _db;
     private ContactMessage? _selectedMessage;
 
     public ObservableCollection<ContactMessage> Messages { get; } = new ObservableCollection<ContactMessage>();
@@ -25,7 +25,7 @@ public class MessagesViewModel : BaseViewModel
         }
     }
 
-    public MessagesViewModel(DatabaseService db)
+    public MessagesViewModel(IDatabaseService db)
     {
         _db = db;
         Title = "פניות";

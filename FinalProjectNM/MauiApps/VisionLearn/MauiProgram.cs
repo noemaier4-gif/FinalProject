@@ -18,7 +18,7 @@ namespace VisionLearn
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
-            builder.Services.AddSingleton<DatabaseService>();
+            builder.Services.AddSingleton<IDatabaseService, SQLiteDatabaseService>();
 
             builder.Services.AddTransient<WelcomeViewModel>();
             builder.Services.AddTransient<WelcomePage>();

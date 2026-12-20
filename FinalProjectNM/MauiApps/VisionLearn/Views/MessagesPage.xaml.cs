@@ -7,7 +7,7 @@ namespace Views
     {
         private readonly MessagesViewModel _viewModel;
 
-        public MessagesPage() : this(new MessagesViewModel(new DatabaseService()))
+        public MessagesPage() : this(new MessagesViewModel(new SQLiteDatabaseService()))
         {
         }
 

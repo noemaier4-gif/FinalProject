@@ -6,7 +6,7 @@ namespace ViewModels;
 
 public class ChangePasswordViewModel : BaseViewModel
 {
-    private readonly DatabaseService _db;
+    private readonly IDatabaseService _db;
 
     private string _oldPassword = "";
 
@@ -72,7 +72,7 @@ public class ChangePasswordViewModel : BaseViewModel
 
     public ICommand ChangeCommand { get; }
 
-    public ChangePasswordViewModel(DatabaseService db)
+    public ChangePasswordViewModel(IDatabaseService db)
     {
         _db = db;
         Title = "שינוי סיסמה";

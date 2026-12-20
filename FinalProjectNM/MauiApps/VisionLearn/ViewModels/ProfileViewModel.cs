@@ -6,7 +6,7 @@ namespace ViewModels;
 
 public class ProfileViewModel : BaseViewModel
 {
-    private readonly DatabaseService _db;
+    private readonly IDatabaseService _db;
 
     private string _fullName = "";
 
@@ -60,7 +60,7 @@ public class ProfileViewModel : BaseViewModel
     public ICommand SaveCommand { get; }
     public ICommand GoToChangePasswordCommand { get; }
 
-    public ProfileViewModel(DatabaseService db)
+    public ProfileViewModel(IDatabaseService db)
     {
         _db = db;
         Title = "עדכון פרטים";

@@ -7,7 +7,7 @@ namespace Views
     {
         private readonly ProfileViewModel _viewModel;
 
-        public ProfilePage() : this(new ProfileViewModel(new DatabaseService()))
+        public ProfilePage() : this(new ProfileViewModel(new SQLiteDatabaseService()))
         {
         }
 
